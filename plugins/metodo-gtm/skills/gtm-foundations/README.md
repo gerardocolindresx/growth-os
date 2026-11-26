@@ -1,6 +1,6 @@
 # gtm-foundations
 
-Primera fase del método GTM Strategist. Te lleva tarea a tarea por los cimientos de tu salida al mercado y te deja once documentos listos para la fase 2: canvas OPE, DAFO, propuesta de valor 1.0, plan de 90 días y más.
+Primera fase del método GTM de growth-os. Te lleva tarea a tarea por los cimientos de tu salida al mercado y te deja once documentos listos para la fase 2: canvas OPE, DAFO, propuesta de valor 1.0, plan de 90 días y más.
 
 ## Cuándo usarla
 - Vas a lanzar un producto nuevo y todavía no tienes claro a quién va dirigido ni qué significa que salga bien.
