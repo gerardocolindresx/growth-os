@@ -1,0 +1,59 @@
+{
+  "name": "growth-os",
+  "owner": {
+    "name": "Gerardo Colindres"
+  },
+  "description": "Mi sistema de trabajo con Claude Code para growth, producto y marketing: 82 skills en 10 plugins, reglas y plantilla de espacio de trabajo",
+  "plugins": [
+    {
+      "name": "nucleo",
+      "source": "./plugins/nucleo",
+      "description": "El punto de entrada (qué skill uso), la revisión anti-IA de textos y las herramientas para crear y revisar skills"
+    },
+    {
+      "name": "contexto",
+      "source": "./plugins/contexto",
+      "description": "Los cimientos: empresa, ICP, competencia, posicionamiento, mensajes, voz, punto de vista, embudo, objetivos y win-loss"
+    },
+    {
+      "name": "investigacion",
+      "source": "./plugins/investigacion",
+      "description": "Lo que entra de fuera: señales recientes, vídeos, libros, reuniones, referentes y el lenguaje del cliente"
+    },
+    {
+      "name": "outbound-y-ventas",
+      "source": "./plugins/outbound-y-ventas",
+      "description": "De una lista de cuentas a la reunión y de la reunión al cierre: cualificación, prospects, multithreading, secuencias, llamadas, seguimiento, battlecards y objeciones"
+    },
+    {
+      "name": "experimentacion-y-web",
+      "source": "./plugins/experimentacion-y-web",
+      "description": "Conversión y tests: A/B testing, auditoría de webs, copy, landings, wireframes, arquitectura, metadatos y lead magnets"
+    },
+    {
+      "name": "contenido-y-linkedin",
+      "source": "./plugins/contenido-y-linkedin",
+      "description": "LinkedIn, newsletter, estrategia y operación de contenido, thought leadership, reciclar piezas y research para artículos"
+    },
+    {
+      "name": "aeo-y-seo",
+      "source": "./plugins/aeo-y-seo",
+      "description": "Que te encuentren Google y te citen ChatGPT o Perplexity: estrategia, artículos, SEO programático, schema y temas"
+    },
+    {
+      "name": "lanzamientos",
+      "source": "./plugins/lanzamientos",
+      "description": "Lanzar y vender un producto: plan de lanzamiento, storytelling, casos de cliente, webinars y pricing"
+    },
+    {
+      "name": "calidad-del-mensaje",
+      "source": "./plugins/calidad-del-mensaje",
+      "description": "Revisar el mensaje antes de que salga: claims sin prueba, incoherencias entre canales, mapa de la competencia y ángulos"
+    },
+    {
+      "name": "metodo-gtm",
+      "source": "./plugins/metodo-gtm",
+      "description": "El go-to-market completo en 12 fases, de los fundamentos a las ventas, siguiendo el método GTM Strategist"
+    }
+  ]
+}

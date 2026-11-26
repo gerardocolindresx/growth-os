@@ -1,21 +1,21 @@
-MIT License
+Licencia de uso personal · growth-os
 
 Copyright (c) 2026 Gerardo Colindres
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Este repositorio recoge mi sistema de trabajo con Claude Code: skills, reglas, plantillas y flujos.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Puedes:
+- Leerlo y estudiarlo.
+- Instalar las skills y usarlas en tu propio trabajo, también con tus clientes.
+- Adaptarlas para tu uso.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+No puedes, sin mi permiso por escrito:
+- Redistribuir el repositorio o partes de él, ni publicar copias o versiones modificadas.
+- Venderlo ni incluirlo en un producto, curso, plantilla o servicio que se comercialice.
+- Presentarlo como trabajo tuyo.
+
+Algunas partes están basadas en trabajo de otros autores. Esas partes conservan además el aviso de sus autores, recogido en CREDITOS.md.
+
+Se ofrece tal cual, sin ninguna garantía. No respondo de lo que resulte de usarlo.
+
+Para pedir permiso: escríbeme por LinkedIn (linkedin.com/in/gerardocolindres).

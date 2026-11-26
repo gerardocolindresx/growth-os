@@ -1,0 +1,9 @@
+{
+  "name": "calidad-del-mensaje",
+  "version": "1.0.0",
+  "description": "Revisar el mensaje antes de que salga: claims sin prueba, incoherencias entre canales, mapa de la competencia y ángulos",
+  "author": {
+    "name": "Gerardo Colindres"
+  },
+  "homepage": "https://github.com/gerardocolindresx/growth-os"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "nucleo",
+  "version": "1.0.0",
+  "description": "El punto de entrada (qué skill uso), la revisión anti-IA de textos y las herramientas para crear y revisar skills",
+  "author": {
+    "name": "Gerardo Colindres"
+  },
+  "homepage": "https://github.com/gerardocolindresx/growth-os"
+}

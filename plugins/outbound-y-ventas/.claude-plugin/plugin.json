@@ -1,0 +1,9 @@
+{
+  "name": "outbound-y-ventas",
+  "version": "1.0.0",
+  "description": "De una lista de cuentas a la reunión y de la reunión al cierre: cualificación, prospects, multithreading, secuencias, llamadas, seguimiento, battlecards y objeciones",
+  "author": {
+    "name": "Gerardo Colindres"
+  },
+  "homepage": "https://github.com/gerardocolindresx/growth-os"
+}
