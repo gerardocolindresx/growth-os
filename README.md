@@ -1,10 +1,35 @@
-# growth-os
+<h1 align="center">growth-os</h1>
 
-Mi sistema de trabajo con Claude Code para growth, producto y marketing. Son 82 skills en 10 plugins, las reglas que aplican todas, una plantilla de espacio de trabajo y los flujos que uso cada semana.
+<p align="center">Mi sistema de trabajo con Claude Code para growth, producto y marketing.<br>82 skills en 10 plugins, unas reglas que cumplen todas, una plantilla de espacio de trabajo y los flujos que uso cada semana. Todo en español.</p>
 
-Lo uso para montar el contexto de un cliente, hacer outbound, diseñar experimentos de conversión, escribir contenido y preparar lanzamientos. Todo en español.
+<p align="center">
+  <a href="#instalar">Instalar</a> ·
+  <a href="#qué-cambia-con-growth-os">Qué cambia</a> ·
+  <a href="#los-plugins">Plugins</a> ·
+  <a href="#los-flujos">Flujos</a> ·
+  <a href="#preguntas">Preguntas</a>
+</p>
+
+<p align="center">
+  <img src="assets/blueprint.png" alt="Cómo trabaja growth-os en un proyecto de outbound: fases, skills, reglas y herramientas" width="100%">
+  <br>
+  <sub><a href="assets/blueprint.png">Abrir el diagrama a tamaño completo</a></sub>
+</p>
+
+Lo uso para montar el contexto de un cliente, hacer outbound, diseñar experimentos de conversión, escribir contenido y preparar lanzamientos.
 
 Una skill es una carpeta con instrucciones (`SKILL.md`) que Claude lee y aplica cuando la tarea lo pide. Un plugin es un grupo de skills que se instala de una vez. No hace falta saber programar para usarlos.
+
+## Qué cambia con growth-os
+
+| | Claude Code solo | Claude Code con growth-os |
+|---|---|---|
+| Empezar una tarea | Hace lo primero que le pides, con lo que pongas en el prompt. | `/growth-os` mira qué contexto tienes, propone el camino y te dice qué falta antes de empezar. |
+| Escribir un mensaje | Cada texto sale de cero y suena distinto. | Lee tu ICP, tu posicionamiento y tu voz en `context/`, y repasa el texto contra una lista de frases de IA. |
+| Datos y cifras | Escribe "mejora del 30 %" y no sabes de dónde sale. | Cada dato lleva fuente. Lo supuesto va marcado `[INFERIDO]` y tus cifras salen de un único archivo. |
+| Experimentos | Un test se lanza y nadie recuerda cómo se iba a medir. | `/ab-testing` fija hipótesis, métrica, muestra y cuándo parar antes de lanzar. |
+| Llamadas de venta | Se quedan en la grabación. | Se guardan como archivos, se analizan con citas y lo que se repite vuelve a tus mensajes. |
+| Un cliente nuevo | Le explicas todo otra vez en cada sesión. | Tiene su carpeta con su contexto, y nunca se mezcla con otro. |
 
 ## Cómo funciona
 
@@ -78,6 +103,25 @@ Si prefieres una skill suelta sin instalar plugins, copia su carpeta en `~/.clau
 - Para las skills de investigación, una búsqueda web conectada (la de Claude Code vale). Si tienes conectores de CRM o de reuniones, las skills los usan; si no, te piden los datos.
 
 Las herramientas que uso alrededor (mis otros repos y los conectores) están en [`herramientas.md`](herramientas.md).
+
+## Preguntas
+
+- ¿Hace falta programar? No. Son archivos de texto y comandos que se escriben en el chat.
+- ¿Envía algo por mí? No. Las skills preparan borradores; los emails, posts y mensajes los envías tú.
+- ¿Solo funciona en Claude Code? Está pensado para Claude Code. Con otros agentes, como Codex, abre el repo y dile que lea [`AGENTS.md`](AGENTS.md).
+- ¿Depende de la memoria del agente? No. Todo vive en archivos de tu carpeta, así que una sesión nueva empieza desde el mismo sitio.
+- ¿Tengo que instalar los 10 plugins? No. Empieza por `nucleo` y `contexto`, y añade los que necesites.
+- ¿Puedo usarlo con mis clientes? Sí. Lo que no se puede es redistribuirlo ni venderlo. Las condiciones están en [LICENSE](LICENSE).
+
+## Qué hay en el repo
+
+| Carpeta | Qué tiene |
+|---|---|
+| `plugins/` | Los 10 plugins. Cada skill lleva su `SKILL.md` y una ficha `README.md` con un ejemplo. |
+| `sistema/` | Cómo trabajo, las reglas, la plantilla del espacio de trabajo y los flujos. |
+| `assets/` | El diagrama de arriba y su HTML. |
+| `herramientas.md` | Mis otros repos y los conectores que uso. |
+| `AGENTS.md` | Instrucciones para usar el repo con otros agentes. |
 
 ## Autor
 

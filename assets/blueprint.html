@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es" data-variant="repo">
+<head>
+<meta charset="utf-8">
+<title>growth-os · blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F7F9; --card:#FFFFFF; --line:#E3E6EB; --ink:#14161A; --muted:#5F6672; --soft:#8A919C;
+    --code:#15171C; --code-ink:#E9ECF1;
+    --orange:#E2603A; --blue:#2F6BEB; --green:#169B5B; --violet:#7A4BE0; --amber:#C98500; --red:#D23B3B; --teal:#0E8C93;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:2000px;height:1400px;background:var(--bg);font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .mono{font-family:"JetBrains Mono",Menlo,monospace}
+  .wrap{position:relative;width:2000px;height:1400px;padding:44px 56px}
+  header{text-align:center;margin-bottom:26px}
+  header h1{font-size:30px;font-weight:700;letter-spacing:-.02em}
+  header p{font-size:18px;color:var(--muted);margin-top:6px}
+
+  /* proceso */
+  .flow{display:grid;grid-template-columns:repeat(9,1fr);gap:12px;position:relative}
+  .phase{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;min-height:268px;display:flex;flex-direction:column;position:relative}
+  .phase::after{content:"";position:absolute;right:-12px;top:34px;width:12px;height:2px;background:var(--blue)}
+  .phase:last-child::after{display:none}
+  .phase .n{font-size:12px;font-weight:600;color:var(--blue);letter-spacing:.06em}
+  .phase h3{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:3px 0 4px;line-height:1.15}
+  .phase .what{font-size:12.5px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+  .chip{font-family:"JetBrains Mono",Menlo,monospace;font-size:10.5px;background:var(--code);color:var(--code-ink);border-radius:5px;padding:3px 6px;line-height:1.2}
+  .chip.out{background:#EEF1F5;color:var(--ink)}
+  .tools{margin-top:auto;border-top:1px dashed var(--line);padding-top:7px;font-size:11.5px;color:var(--muted);line-height:1.35}
+  .tools b{color:var(--ink);font-weight:600}
+  .loop{text-align:center;font-size:13px;color:var(--muted);margin:10px 0 0}
+  .loop span{color:var(--blue);font-weight:600}
+
+  /* zona central */
+  .mid{display:grid;grid-template-columns:440px 1fr 440px;gap:28px;margin-top:22px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .panel h2{font-size:21px;font-weight:700;letter-spacing:-.015em;display:flex;align-items:center;gap:9px}
+  .panel .sub{font-size:13px;color:var(--muted);margin:4px 0 12px;line-height:1.4}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+  .col{display:flex;flex-direction:column;gap:20px}
+
+  .plug{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #F0F2F5;font-size:13.5px}
+  .plug:last-child{border-bottom:0}
+  .plug .k{font-family:"JetBrains Mono",Menlo,monospace;font-size:12.5px;font-weight:500}
+  .plug .c{font-size:12px;color:var(--soft)}
+  .plug .d{display:block;font-size:11.5px;color:var(--muted);font-family:Inter,sans-serif;font-weight:400}
+
+  .layer{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid #F0F2F5}
+  .layer:last-child{border-bottom:0}
+  .layer .num{width:28px;height:28px;border-radius:8px;background:#EEF1F5;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .layer b{font-size:14px}
+  .layer p{font-size:12.5px;color:var(--muted);line-height:1.35}
+
+  .hub{display:flex;flex-direction:column;gap:14px}
+  .core{background:var(--card);border:2px solid var(--orange);border-radius:18px;padding:22px 26px;text-align:center}
+  .core h2{font-size:44px;font-weight:700;letter-spacing:-.035em;color:var(--orange)}
+  .core p{font-size:16px;color:var(--muted);margin-top:4px}
+  .install{background:var(--code);color:var(--code-ink);border-radius:10px;padding:12px 16px;margin-top:14px;text-align:left;font-size:13.5px;line-height:1.7}
+  .install .p{color:#8A93A3}
+  .term{background:var(--code);color:var(--code-ink);border-radius:14px;padding:16px 20px;font-size:14px;line-height:1.75}
+  .term .bar{display:flex;gap:6px;align-items:center;margin-bottom:8px;font-size:12px;color:#8A93A3}
+  .term .bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .term .k{display:inline-block;width:110px;color:#F0A47F}
+  .term .cmd{color:#fff}
+  .term .dim{color:#8A93A3}
+
+  .states{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .st{font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 8px;border-radius:999px}
+  .arrow{color:var(--soft);font-size:12px}
+  .rule{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #F0F2F5}
+  .rule:last-child{border-bottom:0}
+  .rule .ic{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px}
+  .rule b{font-size:14px}
+  .rule p{font-size:12.5px;color:var(--muted);line-height:1.35}
+
+  /* herramientas */
+  .toolsrow{margin-top:22px}
+  .toolsrow h2{font-size:21px;font-weight:700;letter-spacing:-.015em;margin-bottom:10px}
+  .tgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .tool .t{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14.5px}
+  .tag{font-size:10px;font-weight:600;letter-spacing:.05em;color:var(--blue);background:#EAF0FD;border-radius:5px;padding:2px 6px}
+  .tool p{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+  footer{position:absolute;left:56px;right:56px;bottom:26px;display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title">De encargo a reuniones: cómo trabaja growth-os en un proyecto de outbound</h1>
+    <p id="subtitle">Cada fase deja un archivo que lee la siguiente. Lo que se aprende vuelve a context/ y mejora el siguiente ciclo.</p>
+  </header>
+
+  <section class="flow">
+    <div class="phase"><span class="n">FASE 0</span><h3>Alta del proyecto</h3><p class="what">Carpeta del cliente con su CLAUDE.md. El sistema propone el camino.</p>
+      <div class="chips"><span class="chip">/growth-os</span></div>
+      <div class="tools"><b>Herramientas:</b> Claude Code</div></div>
+    <div class="phase"><span class="n">FASE 1</span><h3>Cimientos</h3><p class="what">Empresa, cliente ideal, competencia, mensajes y voz, con fuente.</p>
+      <div class="chips"><span class="chip">/company-context</span><span class="chip">/icp-research</span><span class="chip">/customer-interviews</span><span class="chip">/competitor-research</span><span class="chip">/positioning</span><span class="chip">/messaging</span><span class="chip">/tov-guidelines</span><span class="chip">/goals</span></div>
+      <div class="tools"><b>Herramientas:</b> Firecrawl, Wispr Flow, Granola</div></div>
+    <div class="phase"><span class="n">FASE 2</span><h3>Revisar el mensaje</h3><p class="what">Qué hueco deja la competencia, qué promesas tienen prueba y qué ángulos probar.</p>
+      <div class="chips"><span class="chip">/positioning-map</span><span class="chip">/claim-check</span><span class="chip">/positioning-angles</span></div>
+      <div class="tools"><b>Herramientas:</b> Firecrawl</div></div>
+    <div class="phase"><span class="n">FASE 3</span><h3>Diseñar el experimento</h3><p class="what">Hipótesis, métrica, muestra y cuándo parar, antes de lanzar.</p>
+      <div class="chips"><span class="chip">/ab-testing</span><span class="chip out">outputs/experimentos/</span></div>
+      <div class="tools"><b>Herramientas:</b> Claude Code</div></div>
+    <div class="phase"><span class="n">FASE 4</span><h3>Cuentas y personas</h3><p class="what">Lista por niveles, señales recientes y una ficha por rol.</p>
+      <div class="chips"><span class="chip">/account-qualification</span><span class="chip">/signal-scan</span><span class="chip">/prospect-research</span><span class="chip">/battlecards</span></div>
+      <div class="tools"><b>Herramientas:</b> Firecrawl, Attio</div></div>
+    <div class="phase"><span class="n">FASE 5</span><h3>Mensajes</h3><p class="what">Un mensaje por rol en cada cuenta, secuencia o guion, y repaso anti-IA.</p>
+      <div class="chips"><span class="chip">/multithread-outreach</span><span class="chip">/email-sequences</span><span class="chip">/cold-call-scripts</span><span class="chip">/anti-ai-slop</span></div>
+      <div class="tools"><b>Herramientas:</b> Gmail (borradores)</div></div>
+    <div class="phase"><span class="n">FASE 6</span><h3>Lanzar y medir</h3><p class="what">Se envía fuera del repo. Revisión a los 3, 7 y 14 días con lo fijado en la fase 3.</p>
+      <div class="chips"><span class="chip out">revisión 3 · 7 · 14 días</span></div>
+      <div class="tools"><b>Herramientas:</b> tu herramienta de envío, Attio, n8n</div></div>
+    <div class="phase"><span class="n">FASE 7</span><h3>Conversaciones</h3><p class="what">Cada reunión se guarda, se analiza con citas y tiene su seguimiento.</p>
+      <div class="chips"><span class="chip">/reuniones-a-estrategia</span><span class="chip">/call-analysis</span><span class="chip">/follow-up-emails</span><span class="chip">/powerful-framework</span></div>
+      <div class="tools"><b>Herramientas:</b> Wispr Flow, Granola, Attio, Gmail</div></div>
+    <div class="phase"><span class="n">FASE 8</span><h3>Aprender</h3><p class="what">Objeciones y motivos de ganar o perder, sobre todas las llamadas.</p>
+      <div class="chips"><span class="chip">/objection-library</span><span class="chip">/win-loss</span><span class="chip out">→ context/</span></div>
+      <div class="tools"><b>Herramientas:</b> Wispr Flow, Granola</div></div>
+  </section>
+  <p class="loop"><span>↺</span> Lo que sale de la fase 8 actualiza context/ y los ángulos del siguiente ciclo empiezan por ahí.</p>
+
+  <section class="mid">
+    <div class="col">
+      <div class="panel">
+        <h2><span class="dot" style="background:var(--blue)"></span>Los 10 plugins</h2>
+        <p class="sub">82 skills agrupadas por área. Se instalan por separado.</p>
+        <div class="plug"><span class="dot" style="background:var(--orange)"></span><span class="k">nucleo</span><span class="c">4</span></div>
+        <div class="plug"><span class="dot" style="background:var(--blue)"></span><span class="k">contexto</span><span class="c">13</span></div>
+        <div class="plug"><span class="dot" style="background:var(--teal)"></span><span class="k">investigacion</span><span class="c">6</span></div>
+        <div class="plug"><span class="dot" style="background:var(--red)"></span><span class="k">outbound-y-ventas</span><span class="c">10</span></div>
+        <div class="plug"><span class="dot" style="background:var(--green)"></span><span class="k">experimentacion-y-web</span><span class="c">8</span></div>
+        <div class="plug"><span class="dot" style="background:var(--violet)"></span><span class="k">contenido-y-linkedin</span><span class="c">15</span></div>
+        <div class="plug"><span class="dot" style="background:var(--amber)"></span><span class="k">aeo-y-seo</span><span class="c">5</span></div>
+        <div class="plug"><span class="dot" style="background:#9A5B2E"></span><span class="k">lanzamientos</span><span class="c">5</span></div>
+        <div class="plug"><span class="dot" style="background:#4B5563"></span><span class="k">calidad-del-mensaje</span><span class="c">4</span></div>
+        <div class="plug"><span class="dot" style="background:#B3346B"></span><span class="k">metodo-gtm</span><span class="c">12</span></div>
+      </div>
+      <div class="panel">
+        <h2><span class="dot" style="background:var(--teal)"></span>Dónde queda cada cosa</h2>
+        <div class="plug" style="margin-top:8px"><span></span><span class="k">CLAUDE.md</span><span class="c">quién eres y el mapa</span></div>
+        <div class="plug"><span></span><span class="k">.claude/rules/</span><span class="c">las reglas</span></div>
+        <div class="plug"><span></span><span class="k">context/</span><span class="c">los cimientos</span></div>
+        <div class="plug"><span></span><span class="k">outputs/&lt;canal&gt;/</span><span class="c">lo que se produce</span></div>
+        <div class="plug"><span></span><span class="k">active-projects/</span><span class="c">un cliente por carpeta</span></div>
+      </div>
+    </div>
+
+    <div class="hub">
+      <div class="core">
+        <h2>growth-os</h2>
+        <p>Skills que leen tu contexto antes de producir nada</p>
+        <div class="install mono"><span class="p">$</span> /plugin install contexto --marketplace gerardocolindresx/growth-os<br><span class="p">$</span> /plugin install outbound-y-ventas --marketplace gerardocolindresx/growth-os</div>
+      </div>
+      <div class="term mono">
+        <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>&nbsp; ejemplo · Lumo es una empresa ficticia</div>
+        <div><span class="dim">&gt;</span> <span class="cmd" id="ask">/growth-os quiero reuniones con clínicas privadas para Lumo</span></div>
+        <div><span class="k">Camino</span><span id="r1">Flujo de outbound, con experimento de ángulos</span></div>
+        <div><span class="k">Ya hay</span><span id="r2">context/company/ · context/icp/</span></div>
+        <div><span class="k">Falta</span><span id="r3">context/messaging/ · context/brand/</span></div>
+        <div><span class="k">Siguiente</span><span id="r4">/messaging, después /positioning-angles</span></div>
+      </div>
+      <div class="panel">
+        <h2><span class="dot" style="background:var(--ink)"></span>El sistema en 4 capas</h2>
+        <div class="layer" style="margin-top:8px"><span class="num">1</span><div><b>Cimientos · context/</b><p>Quién es la empresa, a quién vende y qué dice. Manda sobre todo lo demás.</p></div></div>
+        <div class="layer"><span class="num">2</span><div><b>Investigación</b><p>Lo que entra de fuera (reuniones, web, señales) se guarda con fecha: MMAA-tema.md.</p></div></div>
+        <div class="layer"><span class="num">3</span><div><b>Ejecución · skills</b><p>Producen a partir de la capa 1. Nunca deciden la marca ni el mensaje.</p></div></div>
+        <div class="layer"><span class="num">4</span><div><b>Feedback</b><p>Lo que funciona pasa a referencia. Una regla que se repite se escribe.</p></div></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="panel">
+        <h2><span class="dot" style="background:var(--green)"></span>Experimentos con disciplina</h2>
+        <p class="sub">Ningún test se lanza sin saber cómo se va a medir.</p>
+        <div class="states"><span class="st" style="background:#EAF0FD;color:var(--blue)">PLANIFICADO</span><span class="arrow">→</span><span class="st" style="background:#FDF1E6;color:var(--amber)">ACTIVO</span><span class="arrow">→</span><span class="st" style="background:#E6F6EE;color:var(--green)">MEDIDO</span><span class="arrow">o</span><span class="st" style="background:#F1F2F4;color:var(--muted)">PARADO</span></div>
+        <div class="rule"><span class="ic" style="background:var(--green)">1</span><div><b>Decidido antes de lanzar</b><p>Hipótesis, métrica principal, guardarraíl, muestra y duración.</p></div></div>
+        <div class="rule"><span class="ic" style="background:var(--green)">2</span><div><b>Revisión a 3, 7 y 14 días</b><p>Con reglas escritas para seguir, cambiar de ángulo o parar.</p></div></div>
+        <div class="rule"><span class="ic" style="background:var(--green)">3</span><div><b>Cada resultado enseña algo</b><p>Gane o pierda, se apunta en outputs/experimentos/ y vuelve a context/.</p></div></div>
+      </div>
+      <div class="panel">
+        <h2><span class="dot" style="background:var(--red)"></span>Reglas que se cumplen siempre</h2>
+        <div class="rule" style="margin-top:6px"><span class="ic" style="background:var(--ink)">1</span><div><b>Plan primero</b><p>En tareas de varios pasos, Claude enseña el plan y espera el visto bueno.</p></div></div>
+        <div class="rule"><span class="ic" style="background:var(--ink)">2</span><div><b>Cada dato con su fuente</b><p>Lo supuesto va marcado [INFERIDO]. Las citas de llamadas, textuales y con hablante.</p></div></div>
+        <div class="rule"><span class="ic" style="background:var(--ink)">3</span><div><b>Sin frases de IA</b><p>Todo lo publicable pasa una lista de patrones antes de salir.</p></div></div>
+        <div class="rule"><span class="ic" style="background:var(--ink)">4</span><div><b>Datos personales enmascarados</b><p>Y un cliente nunca se mezcla con otro.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="toolsrow">
+    <h2>Herramientas que uso alrededor</h2>
+    <div class="tgrid">
+      <div class="tool"><div class="t">Claude Code <span class="tag">BASE</span></div><p>Donde corren las skills y los plugins.</p></div>
+      <div class="tool"><div class="t">Firecrawl <span class="tag">CONECTOR</span></div><p>Búsqueda web y lectura de páginas para investigar.</p></div>
+      <div class="tool"><div class="t">Wispr Flow <span class="tag">CONECTOR</span></div><p>Transcripciones de reuniones y llamadas.</p></div>
+      <div class="tool"><div class="t">Granola <span class="tag">CONECTOR</span></div><p>Notas y transcripciones de reuniones.</p></div>
+      <div class="tool"><div class="t">Attio <span class="tag">CONECTOR</span></div><p>CRM: cuentas, deals, notas y tareas.</p></div>
+      <div class="tool"><div class="t">Gmail <span class="tag">CONECTOR</span></div><p>Borradores de seguimiento, siempre revisados antes de enviar.</p></div>
+      <div class="tool"><div class="t">Notion <span class="tag">CONECTOR</span></div><p>Documentos de proyecto y edición final.</p></div>
+      <div class="tool"><div class="t">n8n <span class="tag">CONECTOR</span></div><p>Automatizaciones que corren sin mí.</p></div>
+    </div>
+  </section>
+
+  <footer><span>github.com/gerardocolindresx/growth-os</span><span>Gerardo Colindres · Growth Product Manager</span></footer>
+</div>
+<script>
+  if (document.documentElement.dataset.variant === 'growth4u') {
+    document.getElementById('title').textContent = 'Growth4U como cliente: cómo trabajaría growth-os para conseguir fintechs';
+    document.getElementById('ask').textContent = '/growth-os conseguir reuniones con fintechs para Growth4U';
+    document.querySelector('.term .bar').lastChild.textContent = '  ejemplo de la demo';
+    document.getElementById('r1').textContent = 'Flujo de outbound, con experimento de 3 ángulos';
+    document.getElementById('r2').textContent = 'nada todavía';
+    document.getElementById('r3').textContent = 'context/company/ · context/icp/ · context/messaging/';
+    document.getElementById('r4').textContent = '/company-context sobre growth4u.io';
+  }
+</script>
+</body>
+</html>
